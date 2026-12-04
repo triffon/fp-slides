@@ -1,9 +1,12 @@
 \documentclass[alsotrans,beameroptions={aspectratio=169}]{beamerswitch}
 \usepackage{fprog}
 
+% раздел за рекурсивни алгебрични типове
+\newboolfalse{recursivetypes}
+
 \title{Типове и класове в Haskell}
 
-\date{18--22 декември 2025 г.}
+\date{4--11 декември 2026 г.}
 
 \lstset{language=Haskell,style=Haskell}
 
@@ -456,9 +459,9 @@ searchBest players
 \end{lstlisting}
 \end{frame}
 
-\section{Рекурсивни алгебрични типове}
+\ifbool{recursivetypes}{\section{Рекурсивни алгебрични типове}}{}
 
-\begin{frame}[fragile]
+\begin{frame}<\switch{recursivetypes}>[fragile]
   \frametitle{Рекурсивни алгебрични типове}
   Можем да дефинираме типове, позовавайки се на самите тях \alert{рекурсивно}.\\[2ex]
   \pause
@@ -473,7 +476,7 @@ searchBest players
   \end{itemize}
 \end{frame}
 
-\begin{frame}[fragile]
+\begin{frame}<\switch{recursivetypes}>[fragile]
   \frametitle{Двоични числа}
 
 \begin{lstlisting}
@@ -495,7 +498,7 @@ data Bin = One | BitZero Bin | BitOne Bin
   \end{itemize}
 \end{frame}
 
-\begin{frame}[fragile]
+\begin{frame}<\switch{recursivetypes}>[fragile]
   \frametitle{Списъци}
 
 \begin{lstlisting}
@@ -518,7 +521,7 @@ data List a = Nil | Cons a (List a)
   \end{itemize}
 \end{frame}
 
-\begin{frame}[fragile]
+\begin{frame}<\switch{recursivetypes}>[fragile]
   \frametitle{Двоични дървета}
 \begin{lstlisting}
 data BinTree a = Empty | Node { root :: a, left, right :: BinTree a }
@@ -537,7 +540,7 @@ data BinTree a = Empty | Node { root :: a, left, right :: BinTree a }
   \end{itemize}
 \end{frame}
 
-\begin{frame}[fragile]
+\begin{frame}<\switch{recursivetypes}>[fragile]
   \frametitle{Функции от по-висок ред за двоични дървета}
 
   Трансформиране на двоично дърво (\lst{map}):
@@ -558,7 +561,7 @@ foldrBinTree op nv (Node x l r) =
 \end{lstlisting}
 \end{frame}
 
-\begin{frame}[fragile]
+\begin{frame}<\switch{recursivetypes}>[fragile]
   \frametitle{Дървета с произволен брой наследници}
 \small
   Можем да правим \alert{взаимнорекурсивни} дефиниции:
@@ -587,7 +590,7 @@ levelTrees k (SubTree t ts) = level k t ++ levelTrees k ts
 \end{lstlisting}
 \end{frame}
 
-\begin{frame}[fragile]
+\begin{frame}<\switch{recursivetypes}>[fragile]
   \frametitle{Полиморфни списъци}
 \small
 \begin{lstlisting}
