@@ -7,9 +7,12 @@
 % примери за безточково програмиране
 \newboolfalse{pointfree}
 
+% раздел за стриктно оценяване
+\newboolfalse{strict}
+
 \title[Лениво оценяване]{Лениво оценяване и програмиране от по-висок ред}
 
-\date{11--18 декември 2025 г.}
+\date{4 декември 2026 г.}
 
 \lstset{language=Haskell,style=Haskell}
 
@@ -597,9 +600,9 @@ noSpaces = interact (filter (/=' '))
   \end{itemize}
 \end{frame}
 
-\section{Стриктно оценяване}
+\ifbool{strict}{\section{Стриктно оценяване}}{}
 
-\begin{frame}
+\begin{frame}<\switch{strict}>
   \frametitle{Разходване на памет при лениво оценяване}
 
   Ленивото оценяване може да доведе до голям разход на памет.\\[1em]\pause
@@ -621,7 +624,7 @@ noSpaces = interact (filter (/=' '))
   \end{itemize}
 \end{frame}
 
-\begin{frame}
+\begin{frame}<\switch{strict}>
   \frametitle{Стриктно оценяване в Haskell}
 
   \begin{itemize}[<+->]
@@ -648,7 +651,7 @@ noSpaces = interact (filter (/=' '))
   \end{itemize}
 \end{frame}
 
-\begin{frame}
+\begin{frame}<\switch{strict}>
   \frametitle{Изразходване на памет при \tt{foldl}}
 
   \begin{tabular}{rl}
@@ -668,7 +671,7 @@ noSpaces = interact (filter (/=' '))
   \alert{Проблем:} Изразходва памет при оценяване, понеже отлага изчисления!
 \end{frame}
 
-\begin{frame}[fragile]
+\begin{frame}<\switch{strict}>[fragile]
   \frametitle{Стриктен вариант на \tt{foldl}}
 
   \onslide<+->
