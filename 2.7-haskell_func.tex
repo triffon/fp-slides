@@ -3,7 +3,7 @@
 
 \title{Функтори и монади}
 
-\date{8--15 януари 2026 г.}
+\date{11 декември 2026 г.}
 \lstset{language=Haskell,style=Haskell}
 
 \begin{document}
@@ -22,11 +22,11 @@
     сходно поведение (\lst{Eq}, \lst{Read}, \lst{Show}, \lst{Enum},
     \lst{Measurable}, \lst{Num}, \ldots).
   \item
-    Разглеждахме и \emph{типови конструктори}, които позволяват дефиниране на параметризирани (генерични) типове (\lst{Maybe}, \lst{[]}, \lst{BinTree}, \lst{Tree}, \lst{IO}, \ldots).
+    Разглеждахме и \emph{типови конструктори}, които позволяват дефиниране на параметризирани (генерични) типове (\lst{Maybe}, \lst{[]}, \lst{Matrix}, \ldots) %\lst{BinTree}, \lst{Tree}, \lst{IO}, \ldots).
   \item
     Нека да разгледаме \emph{клас от типови конструктори}, които имат някаква обща характеристика.
   \item
-    \textbf{Пример:} Има ли нещо общо, което можем да правим с \lst{[]}, \lst{BinTree} и \lst{Tree}?
+    \textbf{Пример:} Има ли нещо общо, което можем да правим с \lst{Maybe}, \lst{[]} и \lst{Matrix}?%, \lst{BinTree} и \lst{Tree}?
   \item Нещо, което не зависи от \emph{типа} на елементите в тези контейнери?
   \end{itemize}
 \end{frame}
@@ -35,7 +35,7 @@
   \frametitle{Примери за класове от конструктори}
   \begin{itemize}[<+->]
   \item
-    \textbf{Пример:} Има ли нещо общо, което можем да правим с \lst{[]}, \lst{BinTree} и \lst{Tree}?
+    \textbf{Пример:} Има ли нещо общо, което можем да правим с с \lst{Maybe}, \lst{[]} и \lst{Matrix}?% \lst{BinTree} и \lst{Tree}?
   \item Можем да намираме брой елементи
 \begin{lstlisting}
 class Countable c where
@@ -70,8 +70,9 @@ class Functor f where
   \item \lst{(,) a}  
   \item \lst{Either a}
   \item \lst{[]}
-  \item \lst{BinTree}
-  \item \lst{Tree}
+%  \item \lst{BinTree}
+%  \item \lst{Tree}
+  \item \lst{Matrix}
   \item \lst{(->) r}
   \item \lst{IO}
   \end{itemize}
